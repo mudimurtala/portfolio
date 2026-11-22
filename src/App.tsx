@@ -6,6 +6,7 @@ import Work from './components/Work'
 import Skills from './components/Skills'
 import Vision from './components/Vision'
 import Contact from './components/Contact'
+import BackToTop from './components/BackToTop'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Vision />
         <Contact />
       </main>
+      <BackToTop />
     </div>
   )
 }

@@ -1,11 +1,11 @@
 import { ArrowUpRight, Award } from 'lucide-react'
 import { Github } from './BrandIcons'
 import { featuredProjects, moreProjects, type Project } from '../data/content'
-import { Chip, Reveal, SectionLabel } from './ui'
+import { Reveal, SectionLabel } from './ui'
 
 function Links({ p }: { p: Project }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2 md:flex-nowrap">
       {p.live && (
         <a
           href={p.live}
@@ -48,10 +48,19 @@ function FeaturedCard({ p, i }: { p: Project; i: number }) {
             {p.highlight}
           </p>
         )}
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {p.stack.map((s) => (
-            <Chip key={s}>{s}</Chip>
-          ))}
+        <div className="mt-6 border-t border-line pt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Built with</p>
+          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {p.stack.map((s) => (
+              <li
+                key={s}
+                className="flex items-center gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-[0.8rem] font-medium"
+              >
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${p.accent === 'green' ? 'bg-green' : 'bg-red'}`} />
+                <span className="leading-tight">{s}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="mt-7">
           <Links p={p} />
@@ -83,14 +92,20 @@ export default function Work() {
       <ul className="mt-5 border-t border-line">
         {moreProjects.map((p, i) => (
           <Reveal as="li" key={p.name} delay={i * 50} className="border-b border-line">
-            <div className="grid gap-3 py-6 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8">
+            <div className="grid gap-3 py-6 md:grid-cols-[240px_1fr_210px] md:items-center md:gap-10">
               <div>
                 <p className="font-display text-xl font-semibold tracking-tight">{p.name}</p>
                 <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{p.kind}</p>
               </div>
               <p className="text-[0.95rem] leading-relaxed text-muted">{p.summary}</p>
-              <div className="md:justify-self-end">
-                {p.live || p.code ? <Links p={p} /> : <span className="text-sm text-muted">Private</span>}
+              <div className="md:flex md:justify-start">
+                {p.live || p.code ? (
+                  <Links p={p} />
+                ) : (
+                  <span className="inline-flex rounded-full border border-dashed border-line px-4 py-2 text-sm text-muted">
+                    Link on request
+                  </span>
+                )}
               </div>
             </div>
           </Reveal>

@@ -41,6 +41,48 @@ export function Reveal({
   )
 }
 
+// Counts a number up from zero the first time it scrolls into view.
+// Works with values like "150+", "$10k", "96" or "3+".
+export function CountUp({ value, className = '' }: { value: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const match = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !match) return
+    const [, pre, num, post] = match
+    const target = parseFloat(num)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    el.textContent = `${pre}0${post}`
+    let raf = 0
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      io.disconnect()
+      const start = performance.now()
+      const dur = 1400
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / dur)
+        const eased = 1 - Math.pow(1 - t, 3)
+        el.textContent = `${pre}${Math.round(target * eased)}${post}`
+        if (t < 1) raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
+    })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value])
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      {value}
+    </span>
+  )
+}
+
 export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
   return (
     <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">

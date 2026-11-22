@@ -109,7 +109,7 @@ body {
   to { transform: translateX(-50%); }
 }
 .marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 110s linear infinite;
 }
 
 @keyframes pulse-dot {
@@ -124,4 +124,16 @@ body {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .word-in, .marquee, .pulse-dot { animation: none; }
+}
+
+/* Bars that fill when their section scrolls into view */
+.grow-bar {
+  width: 0;
+  transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+.is-visible .grow-bar {
+  width: var(--w);
+}
+@media (prefers-reduced-motion: reduce) {
+  .grow-bar { width: var(--w); transition: none; }
 }

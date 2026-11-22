@@ -1,6 +1,6 @@
 import { FlaskConical, GraduationCap, Code2, Rocket } from 'lucide-react'
 import { timeline, type TimelineItem } from '../data/content'
-import { Reveal, SectionLabel } from './ui'
+import { CountUp, Reveal, SectionLabel } from './ui'
 
 const icons: Record<TimelineItem['tag'], typeof FlaskConical> = {
   science: FlaskConical,
@@ -26,9 +26,38 @@ export default function Story() {
               way, the lab, the classroom, the clinic data, the shop counter, shows up in what I build today.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-              I care less about the technology itself and more about how people use it. If a market woman in Ilorin can't
-              use it on her phone, I haven't finished building it.
+              I care less about the technology itself and more about how people use it.
             </p>
+          </Reveal>
+
+          <Reveal delay={150}>
+            <figure className="relative mt-8 overflow-hidden rounded-3xl bg-ink p-6 text-paper sm:p-7">
+              <span aria-hidden className="absolute -right-6 -top-10 font-serif text-[9rem] leading-none text-red/40">
+                “
+              </span>
+              <blockquote className="relative font-display text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+                If a market woman in Ilorin can't use it on her phone, I haven't finished building it.
+              </blockquote>
+              <figcaption className="relative mt-4 text-sm text-paper/60">The rule I build by</figcaption>
+            </figure>
+          </Reveal>
+
+          <Reveal delay={220}>
+            <dl className="mt-4 grid grid-cols-3 gap-3">
+              {[
+                { v: '6', l: 'years in science' },
+                { v: '30+', l: 'students taught to code' },
+                { v: '4', l: 'languages I speak' },
+              ].map((f) => (
+                <div key={f.l} className="rounded-2xl border border-line bg-paper-2 p-3 sm:p-4">
+                  <dt className="sr-only">{f.l}</dt>
+                  <dd className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                    <CountUp value={f.v} />
+                  </dd>
+                  <dd className="mt-1 text-xs leading-snug text-muted">{f.l}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
 

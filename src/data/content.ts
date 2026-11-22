@@ -15,11 +15,11 @@ export const profile = {
 }
 
 export const heroStats = [
-  { value: '3+', label: 'years building real apps' },
-  { value: '150+', label: 'traders have tried ShopPilot' },
-  { value: '$10k', label: 'AWS Activate credits won' },
-  { value: '$1k', label: 'MLH x Solana grant for VeriRx' },
-]
+  { value: '3+', label: 'Years building real apps', note: 'React, Node.js and AI', icon: 'code' },
+  { value: '150+', label: 'Traders have tried ShopPilot', note: 'Mostly in Ilorin markets', icon: 'store' },
+  { value: '$10k', label: 'AWS Activate credits won', note: 'Powering ShopPilot on AWS', icon: 'cloud' },
+  { value: '$1k', label: 'MLH x Solana grant', note: 'Awarded for VeriRx', icon: 'trophy' },
+] as const
 
 export type TimelineItem = {
   period: string

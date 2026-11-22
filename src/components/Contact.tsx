@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy, Download, Mail, MessageCircle } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail, MessageCircle } from 'lucide-react'
 import { Github, Linkedin } from './BrandIcons'
 import { profile } from '../data/content'
 import { Reveal } from './ui'
@@ -97,10 +97,16 @@ export default function Contact() {
       </div>
 
       <footer className="border-t border-paper/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© {new Date().getFullYear()} {profile.name}. Built by me in Ilorin.</p>
-          <a href="#top" className="w-fit hover:text-paper">
-            Back to top ↑
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="text-sm text-paper/60">
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+          <a
+            href="#top"
+            className="group inline-flex w-fit items-center gap-2 rounded-full bg-paper px-5 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+          >
+            Back to top
+            <ArrowUp size={16} className="transition-transform group-hover:-translate-y-0.5" />
           </a>
         </div>
       </footer>
