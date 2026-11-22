@@ -2,36 +2,41 @@ import { ArrowUpRight, Check, Cloud, MessageCircle, Mic, PlayCircle } from 'luci
 import { shoppilot } from '../data/content'
 import { CountUp, Reveal } from './ui'
 
-function ChatMock() {
+function Phone({ name, alt, className = '' }: { name: string; alt: string; className?: string }) {
   return (
-    <div className="mx-auto w-full max-w-[320px] rounded-[2rem] border border-white/10 bg-[#0b141a] p-3 shadow-2xl">
-      <div className="flex items-center gap-3 rounded-2xl bg-[#1f2c34] px-3 py-2.5">
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-[#ffc53d] text-xs font-bold text-[#10204a]">SP</span>
-        <div>
-          <p className="text-sm font-semibold text-white">ShopPilot</p>
-          <p className="text-[11px] text-white/50">online</p>
-        </div>
-      </div>
-      <div className="space-y-2.5 px-1 py-4 text-[13px] leading-snug">
-        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005c4b] px-3 py-2 text-white">
-          I sold 2 bags of rice for 30k, Musa took one carton of indomie on credit
-        </p>
-        <div className="w-fit max-w-[90%] rounded-2xl rounded-tl-sm bg-[#1f2c34] px-3 py-2 text-white/90">
-          <p className="font-semibold text-white">Please confirm 👇</p>
-          <p className="mt-1">🟢 Sale: Rice, 2 bags, ₦30,000</p>
-          <p>🟠 Debt: Musa, Indomie, 1 carton</p>
-          <div className="mt-2 grid grid-cols-2 gap-1.5 text-center text-[12px] font-semibold text-[#53bdeb]">
-            <span className="rounded-lg bg-white/5 py-1.5">Confirm</span>
-            <span className="rounded-lg bg-white/5 py-1.5">Cancel</span>
-          </div>
-        </div>
-        <p className="ml-auto w-fit rounded-2xl rounded-tr-sm bg-[#005c4b] px-3 py-2 text-white">summary</p>
-        <div className="w-fit max-w-[90%] rounded-2xl rounded-tl-sm bg-[#1f2c34] px-3 py-2 text-white/90">
-          <p className="font-semibold text-white">Today so far</p>
-          <p className="mt-1">Sales: ₦30,000</p>
-          <p>Owed to you: 1 customer</p>
-        </div>
-      </div>
+    <div className={`overflow-hidden rounded-[2rem] border-[6px] border-[#1c2a52] bg-[#0b141a] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ${className}`}>
+      <picture>
+        <source type="image/webp" srcSet={`/images/${name}.webp`} />
+        <img
+          src={`/images/${name}.jpg`}
+          alt={alt}
+          width={576}
+          height={1208}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full"
+        />
+      </picture>
+    </div>
+  )
+}
+
+function RealChats() {
+  return (
+    <div className="relative mx-auto w-full max-w-[300px] md:max-w-[420px]">
+      <Phone
+        name="shoppilot-bread-sale"
+        alt="ShopPilot on WhatsApp turning a voice note into a saved sale of 2 loaves of bread for NGN 2,000"
+        className="absolute left-0 top-12 hidden w-[68%] -rotate-6 opacity-80 lg:block"
+      />
+      <Phone
+        name="shoppilot-part-payment"
+        alt="ShopPilot on WhatsApp understanding a voice note about a customer's part payment: NGN 300 paid, NGN 400 still owing"
+        className="relative w-full lg:ml-auto lg:w-[76%] lg:rotate-2"
+      />
+      <span className="absolute -left-3 top-[14%] rounded-full bg-[#ffc53d] px-3 py-1.5 text-xs font-bold text-[#10204a] shadow-lg lg:left-[18%]">
+        🎙️ From a voice note
+      </span>
     </div>
   )
 }
@@ -84,8 +89,8 @@ export default function ShopPilot() {
           </div>
 
           <Reveal delay={120}>
-            <ChatMock />
-            <p className="mt-4 text-center text-xs text-white/50">An example chat, simplified</p>
+            <RealChats />
+            <p className="mt-5 text-center text-xs text-white/55">Real ShopPilot chats on WhatsApp, recorded by voice note</p>
           </Reveal>
         </div>
 
