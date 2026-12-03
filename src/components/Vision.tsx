@@ -39,9 +39,9 @@ export default function Vision() {
             they deserve AI that meets them there.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            ShopPilot already handles voice notes in Yoruba, Hausa and Pidgin, and I test them myself as a native Yoruba and
-            near native Hausa speaker. Next, I want to work on models that truly understand our local languages, and help
-            more Nigerians change how they think about and use technology.
+            I've started with ShopPilot's own speech model for Yoruba, Hausa and Pidgin, and I test it myself as a native
+            Yoruba and near native Hausa speaker. Yoruba, with its tones, is still the hardest of the three, so that is where
+            I'm pushing next. Beyond the models, I want to help more Nigerians change how they think about and use technology.
           </p>
         </Reveal>
       </div>

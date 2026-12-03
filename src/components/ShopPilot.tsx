@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Cloud, MessageCircle, Mic, PlayCircle } from 'lucide-react'
+import { ArrowUpRight, AudioLines, Check, Cloud, MessageCircle, Mic, PlayCircle } from 'lucide-react'
 import { shoppilot } from '../data/content'
 import { CountUp, Reveal } from './ui'
 
@@ -61,7 +61,7 @@ export default function ShopPilot() {
               WhatsApp.
             </h2>
             <span className="w-fit shrink-0 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/80">
-              Founder and lead developer · 2026
+              Founder and lead engineer · 2026
             </span>
           </div>
         </Reveal>
@@ -157,6 +157,68 @@ export default function ShopPilot() {
           </Reveal>
         </div>
 
+        <Reveal>
+          <div className="mt-16 overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-white/10">
+            <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10">
+              <div>
+                <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#ffc53d]">
+                  <AudioLines size={18} /> Our own speech model
+                </p>
+                <h3 className="mt-3 font-display text-2xl font-semibold leading-snug sm:text-3xl">
+                  Speech to text that understands Yoruba, Hausa and Pidgin.
+                </h3>
+                <p className="mt-4 leading-relaxed text-white/75">{shoppilot.speechModel.story}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {shoppilot.speechModel.stack.map((t) => (
+                    <span key={t} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/85">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={shoppilot.speechModel.record}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#ffc53d] underline-offset-4 hover:underline"
+                >
+                  See the voice data page <ArrowUpRight size={16} />
+                </a>
+              </div>
+
+              <div>
+                <ul className="grid grid-cols-2 gap-3">
+                  {shoppilot.speechModel.results.map((r, i) => (
+                    <li
+                      key={r.label}
+                      className={`rounded-2xl p-4 ${i === 0 ? 'col-span-2 bg-[#ffc53d] text-[#10204a]' : 'bg-white/[0.06] ring-1 ring-white/10'} ${
+                        i > 0 && i === shoppilot.speechModel.results.length - 1 && i % 2 === 1 ? 'col-span-2' : ''
+                      }`}
+                    >
+                      <p className={`font-display font-bold leading-none tracking-tight ${i === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>
+                        {r.value}
+                      </p>
+                      <p className={`mt-2 text-sm leading-snug ${i === 0 ? 'font-semibold' : 'text-white/70'}`}>{r.label}</p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-white/55">Word error rate by language</p>
+                <ul className="mt-3 space-y-2.5">
+                  {shoppilot.speechModel.perLanguage.map((l) => (
+                    <li key={l.lang} className="flex items-center gap-3 text-sm">
+                      <span className="w-14 shrink-0 text-white/80">{l.lang}</span>
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+                        <span className="block h-full rounded-full bg-[#ffc53d]" style={{ width: `${parseFloat(l.wer) * 3}%` }} />
+                      </span>
+                      <span className="w-12 shrink-0 text-right font-semibold">{l.wer}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs text-white/50">Lower is better. Yoruba is next on my list.</p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           <Reveal>
             <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-white/60">What it does</h3>
@@ -180,7 +242,7 @@ export default function ShopPilot() {
               ))}
             </ul>
             <p className="mt-6 leading-relaxed text-white/70">
-              Selected for the federally backed iDICE Startup Bridge Founders Lab, registered as ShopPilot Technologies, and
+              Selected for the federally backed iDICE Startup Bridge Founders Lab and awarded its $4,000 Base Grant as one of 50 startups chosen nationwide. Registered as ShopPilot Technologies, and
               running in production on AWS with every push deployed automatically.
             </p>
           </Reveal>

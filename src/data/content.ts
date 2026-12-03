@@ -4,20 +4,20 @@
 export const profile = {
   name: 'Muritala Mudi',
   shortName: 'Mudi',
-  role: 'Full stack developer and founder',
+  role: 'AI engineer and full stack developer',
   location: 'Ilorin, Nigeria',
   email: 'ibnmuhyideen95@gmail.com',
   phone: '+234 814 094 3947',
-  whatsapp: 'https://wa.me/2348140943947',
+  whatsapp: 'https://wa.me/message/Y56B4NJHAFD6H1',
   github: 'https://github.com/mudimurtala',
   linkedin: 'https://www.linkedin.com/in/mudimurtala/',
   cv: '/Muritala_Mudi_CV.pdf',
 }
 
 export const heroStats = [
-  { value: '3+', label: 'Years building real apps', note: 'React, Node.js and AI', icon: 'code' },
+  { value: '2x', label: 'Fewer errors from my speech model', note: 'Word error rate 26.5% down to 13.6%', icon: 'mic' },
   { value: '150+', label: 'Traders have tried ShopPilot', note: 'Mostly in Ilorin markets', icon: 'store' },
-  { value: '$10k', label: 'AWS Activate credits won', note: 'Powering ShopPilot on AWS', icon: 'cloud' },
+  { value: '$4k', label: 'iDICE Founders Lab grant', note: 'ShopPilot, one of 50 startups selected', icon: 'award' },
   { value: '$1k', label: 'MLH x Solana grant', note: 'Awarded for VeriRx', icon: 'trophy' },
 ] as const
 
@@ -66,17 +66,17 @@ export const timeline: TimelineItem[] = [
     tag: 'code',
   },
   {
-    period: '2024 to now',
-    title: 'Software engineer',
+    period: '2025 to now',
+    title: 'Chief Technology Officer',
     place: 'InnoHealth Technologies',
-    text: 'Building for maternal and child health in Northern Nigeria: patient consultation requests, doctor onboarding, plus the website, domain and team email.',
+    text: 'Leading the technology for a maternal and child health startup in Northern Nigeria: patient consultation requests, doctor onboarding, plus the website, domain and team email.',
     tag: 'code',
   },
   {
     period: '2026 to now',
-    title: 'Founder, ShopPilot',
-    place: 'iDICE Startup Bridge Founders Lab, Cohort 2',
-    text: 'I turned an old job, keeping records in a spare parts shop, into an AI assistant that keeps records for traders on WhatsApp.',
+    title: 'Founder and lead engineer, ShopPilot',
+    place: 'iDICE Startup Bridge Founders Lab, Cohort 2 · $4,000 grant',
+    text: 'I turned an old job, keeping records in a spare parts shop, into an AI assistant that keeps records for traders on WhatsApp. Then I trained our own speech model so it understands Yoruba, Hausa and Pidgin voice notes.',
     tag: 'founder',
   },
 ]
@@ -105,7 +105,7 @@ export const shoppilot = {
     { value: '150+', label: 'traders have tried it' },
     { value: '96', label: 'active users today' },
     { value: '4', label: 'languages understood' },
-    { value: '$10k', label: 'AWS Activate credits' },
+    { value: '$4k', label: 'iDICE Base Grant awarded' },
   ],
   features: [
     'Sales, expenses and customer debts from plain chat',
@@ -126,6 +126,23 @@ export const shoppilot = {
     'AWS ECS',
     'GitHub Actions',
   ],
+  speechModel: {
+    record: 'https://shoppilotng.com/record',
+    story:
+      'Ready-made speech to text struggled with how traders really talk. So I built the data myself: a mobile recording page that works on a weak network, a consent flow that follows the Nigeria Data Protection Act, and 578 trader sentences in Yoruba, Hausa and Pidgin, checked with native speakers. Then I fine-tuned Meta\'s Omnilingual ASR model on it in PyTorch, on a free Kaggle GPU.',
+    results: [
+      { value: '26.5% → 13.6%', label: 'word error rate on real WhatsApp voice notes' },
+      { value: '1,800+', label: 'consented recordings collected' },
+      { value: '80+', label: 'speakers of Yoruba, Hausa and Pidgin' },
+      { value: '~2 s', label: 'to transcribe a voice note' },
+    ],
+    perLanguage: [
+      { lang: 'Hausa', wer: '4.5%' },
+      { lang: 'Pidgin', wer: '7.0%' },
+      { lang: 'Yoruba', wer: '24.2%' },
+    ],
+    stack: ['PyTorch', 'Meta Omnilingual ASR', 'Kaggle T4 GPU', 'AWS S3', 'AWS Lambda', 'IndexedDB offline queue'],
+  },
 }
 
 export type Project = {
@@ -167,9 +184,9 @@ export const featuredProjects: Project[] = [
 export const moreProjects: Project[] = [
   {
     name: 'InnoHealth Technologies',
-    kind: 'Health tech · Team',
+    kind: 'Health tech · CTO',
     summary:
-      'Consultation requests, doctor onboarding and the web presence for a maternal and child health startup in Northern Nigeria.',
+      'As CTO, I lead the technology for a maternal and child health startup in Northern Nigeria: consultation requests, doctor onboarding and the web presence.',
     stack: ['React', 'TypeScript', 'Netlify', 'Zoho'],
     live: 'https://innohealthafrica.org/',
     accent: 'ink',
@@ -213,8 +230,20 @@ export const moreProjects: Project[] = [
 
 export const skills = [
   {
-    group: 'AI and LLM apps',
-    items: ['Amazon Bedrock', 'OpenRouter', 'Ollama', 'Prompt design', 'Speech to text', 'Local language handling'],
+    group: 'AI and ML',
+    items: [
+      'PyTorch fine-tuning',
+      'Speech recognition (ASR)',
+      'Meta Omnilingual ASR',
+      'Whisper',
+      'Voxtral',
+      'WER evaluation',
+      'Speech dataset design',
+      'Amazon Bedrock',
+      'OpenRouter',
+      'Ollama',
+      'Prompt design',
+    ],
   },
   {
     group: 'Frontend',
@@ -226,7 +255,7 @@ export const skills = [
   },
   {
     group: 'Cloud and DevOps',
-    items: ['AWS ECS and ECR', 'Docker', 'GitHub Actions', 'Netlify', 'Render', 'Cloudinary'],
+    items: ['AWS ECS and ECR', 'AWS S3 and Lambda', 'Docker', 'GitHub Actions', 'Netlify', 'Render', 'Cloudinary'],
   },
   {
     group: 'Web3',
@@ -235,6 +264,7 @@ export const skills = [
 ]
 
 export const recognition = [
+  { title: 'iDICE Founders Lab Base Grant', detail: '$4,000 for ShopPilot, one of 50 startups selected nationwide', year: '2026' },
   { title: 'MLH x Solana Microgrant', detail: '$1,000 for VeriRx', year: '2026' },
   { title: 'AWS Activate', detail: '$10,000 in credits for ShopPilot', year: '2026' },
   { title: 'iDICE Startup Bridge Founders Lab', detail: 'Cohort 2, with ShopPilot', year: '2026' },

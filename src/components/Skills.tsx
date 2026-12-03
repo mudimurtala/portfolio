@@ -3,9 +3,9 @@ import { recognition, skills } from '../data/content'
 import { Reveal, SectionLabel } from './ui'
 
 const groupStyle: Record<string, { icon: typeof Cloud; blurb: string; wide?: boolean }> = {
-  'AI and LLM apps': {
+  'AI and ML': {
     icon: BrainCircuit,
-    blurb: 'Turning everyday speech into clean, structured data.',
+    blurb: 'Speech models and LLMs that turn how Nigerians talk into clean, structured data.',
     wide: true,
   },
   Frontend: { icon: LayoutTemplate, blurb: 'Fast, mobile first interfaces tested at 360px.' },

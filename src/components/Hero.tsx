@@ -1,9 +1,9 @@
-import { ArrowDown, ArrowUpRight, Cloud, Code2, MapPin, Store, Trophy } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Award, Cloud, Code2, MapPin, Mic, Store, Trophy } from 'lucide-react'
 import Constellation from './Constellation'
 import { heroStats, profile } from '../data/content'
 import { CountUp } from './ui'
 
-const statIcons = { code: Code2, store: Store, cloud: Cloud, trophy: Trophy }
+const statIcons = { code: Code2, mic: Mic, award: Award, store: Store, cloud: Cloud, trophy: Trophy }
 
 function Photo({ className = '', sizes }: { className?: string; sizes: string }) {
   return (
@@ -58,9 +58,9 @@ export default function Hero() {
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
-            I'm <strong className="font-semibold text-ink">{profile.name}</strong>, a full stack developer and the founder of
-            ShopPilot. I studied microbiology, taught science, kept records in a spare parts shop, then taught myself to code.
-            Now I build AI products that speak the way Nigerians speak.
+            I'm <strong className="font-semibold text-ink">{profile.name}</strong>, an AI engineer and full stack developer,
+            founder of ShopPilot and CTO at InnoHealth Technologies. I studied microbiology, taught science, kept records in a
+            spare parts shop, then taught myself to code. Now I build AI that understands the way Nigerians speak.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
